@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DriveEasy — Self-Drive Cars</title>
+  <meta name="description" content="DriveEasy — Rent modern self-drive cars by hour, day or week. Easy booking, transparent pricing." />
+  <link rel="icon" href="data:," />
+
+  <!-- Basic styles -->
+  <style>
+    :root{
+      --bg:#f7fafc; --card:#ffffff; --accent:#0f172a; --muted:#6b7280; --accent-2:#0ea5a4;
+      --shadow: 0 6px 18px rgba(15,23,42,0.08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#f8fafc 0%,var(--bg) 100%);color:var(--accent);line-height:1.45}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--accent)}
+    .logo{height:44px;width:44px;border-radius:8px;background:linear-gradient(135deg,var(--accent-2),#3b82f6);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px}
+    nav{display:flex;gap:16px;align-items:center}
+    a.btn{background:var(--accent-2);color:white;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:28px 0}
+    h1{font-size:34px;margin:0 0 12px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .features{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+    .feature{background:var(--card);padding:10px 12px;border-radius:10px;box-shadow:var(--shadow);min-width:160px}
+
+    /* Booking card */
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow)}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input, select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ef;font-size:14px}
+    .row{display:flex;gap:12px}
+    .row > *{flex:1}
+
+    /* fleet */
+    .fleet{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:26px 0}
+    .car{background:linear-gradient(180deg,#fff,#fbfdff);padding:14px;border-radius:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+    .car img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .price{font-weight:700;color:var(--accent-2)}
+
+    /* pricing */
+    .pricing{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+    .price-card{flex:1;min-width:200px;padding:14px;border-radius:12px;background:var(--card);box-shadow:var(--shadow)}
+
+    footer{margin-top:40px;padding:18px 0;border-top:1px solid #eef2f7;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+    .small{font-size:13px}
+
+    /* responsive */
+    @media (max-width:920px){.hero{grid-template-columns:1fr;}.container{padding:16px}}
+    @media (max-width:600px){h1{font-size:26px}}
+  </style>
+</head>
+<body>
+  <div class="container" id="top">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo">DE</div>
+        <div>
+          <div style="font-weight:700">DriveEasy</div>
+          <div style="font-size:12px;color:var(--muted)">Self-drive car rentals</div>
+        </div>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#fleet">Fleet</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <a class="btn" href="#book">Book Now</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div>
+          <h1>Rent a self-drive car in minutes — clean, modern vehicles, transparent pricing.</h1>
+          <p class="lead">Choose hourly, daily or weekly rentals. Insurance included, roadside assistance 24/7, easy pickup and drop-off.</p>
+
+          <div class="features" aria-hidden="false">
+            <div class="feature"><strong>Instant booking</strong><div style="font-size:13px;color:var(--muted)">Book in under 2 minutes</div></div>
+            <div class="feature"><strong>Flexible plans</strong><div style="font-size:13px;color:var(--muted)">Hourly → Weekly</div></div>
+            <div class="feature"><strong>Roadside support</strong><div style="font-size:13px;color:var(--muted)">24/7</div></div>
+          </div>
+
+          <div style="margin-top:18px;font-size:13px;color:var(--muted)">
+            <strong>Note:</strong> This page is a demo. To accept bookings you’ll need a backend endpoint to store bookings and process payments.
+          </div>
+        </div>
+
+        <!-- BOOKING CARD -->
+        <aside id="book" class="card" aria-labelledby="book-heading">
+          <h2 id="book-heading" style="margin:0 0 6px">Quick Book</h2>
+          <p style="margin:0 0 12px;color:var(--muted);font-size:13px">Select car, dates and pickup location.</p>
+
+          <form id="bookingForm" novalidate>
+            <div style="margin-bottom:10px">
+              <label for="carSelect">Choose car</label>
+              <select id="carSelect" required>
+                <option value="">-- Select a vehicle --</option>
+                <option value="Hatchback|₹499/hr">Hatchback — ₹499/hr</option>
+                <option value="Sedan|₹699/hr">Sedan — ₹699/hr</option>
+                <option value="SUV|₹999/hr">SUV — ₹999/hr</option>
+              </select>
+            </div>
+
+            <div class="row" style="margin-bottom:10px">
+              <div>
+                <label for="pickupDate">Pickup date & time</label>
+                <input id="pickupDate" type="datetime-local" required />
+              </div>
+              <div>
+                <label for="dropDate">Drop-off date & time</label>
+                <input id="dropDate" type="datetime-local" required />
+              </div>
+            </div>
+
+            <div style="margin-bottom:10px">
+              <label for="location">Pickup location</label>
+              <input id="location" type="text" placeholder="City / Landmark" required />
+            </div>
+
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px">
+              <input id="insurance" type="checkbox" />
+              <label for="insurance" style="margin:0;font-size:13px;color:var(--muted)">Add collision insurance (₹150/day)</label>
+            </div>
+
+            <div style="display:flex;gap:8px">
+              <button type="submit" class="btn" style="flex:1">Preview Booking</button>
+              <button type="button" id="clearBtn" style="flex:1;background:#eef2f7;border:1px solid #e6e9ef;border-radius:8px">Clear</button>
+            </div>
+          </form>
+
+          <div style="font-size:12px;color:var(--muted);margin-top:12px">No payment is processed on preview. For production connect this form to a secure payment gateway.</div>
+        </aside>
+      </section>
+
+      <!-- FLEET -->
+      <section id="fleet" aria-labelledby="fleet-heading" style="margin-top:18px">
+        <h2 id="fleet-heading">Our Fleet</h2>
+        <div class="fleet" role="list">
+          <article class="car" role="listitem" aria-label="Hatchback">
+            <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=6f1b8b2e4c656f4c1a8f" alt="White Hatchback car on road" />
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div><strong>Hatchback</strong><div style="font-size:13px;color:var(--muted)">Fuel efficient, city-friendly</div></div>
+                <div class="price">₹499/hr</div>
+              </div>
+              <div style="margin-top:8px;font-size:13px;color:var(--muted)">Features: AC · 4 seats · Manual</div>
+            </div>
+          </article>
+
+          <article class="car" role="listitem" aria-label="Sedan">
+            <img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=0e0f2b1c1df8f3b3be90" alt="Silver sedan parked" />
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div><strong>Sedan</strong><div style="font-size:13px;color:var(--muted)">Comfort for longer drives</div></div>
+                <div class="price">₹699/hr</div>
+              </div>
+              <div style="margin-top:8px;font-size:13px;color:var(--muted)">Features: AC · 5 seats · Automatic</div>
+            </div>
+          </article>
+
+          <article class="car" role="listitem" aria-label="SUV">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2f6e05bdc1d7b019b129" alt="Black SUV" />
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div><strong>SUV</strong><div style="font-size:13px;color:var(--muted)">Space + off-road capability</div></div>
+                <div class="price">₹999/hr</div>
+              </div>
+              <div style="margin-top:8px;font-size:13px;color:var(--muted)">Features: AC · 7 seats · Automatic</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PRICING -->
+      <section id="pricing" aria-labelledby="pricing-heading">
+        <h2 id="pricing-heading">Pricing Plans</h2>
+        <div class="pricing" role="list">
+          <div class="price-card" role="listitem">
+            <h3 style="margin:0 0 8px">Hourly</h3>
+            <div style="color:var(--muted);font-size:13px;margin-bottom:8px">Flexible for short trips</div>
+            <ul style="margin:0 0 8px 18px;color:var(--muted);font-size:13px">
+              <li>Hatchback: ₹499/hr</li>
+              <li>Sedan: ₹699/hr</li>
+              <li>SUV: ₹999/hr</li>
+            </ul>
+            <div style="font-size:13px;color:var(--muted)">Minimum 2 hours</div>
+          </div>
+
+          <div class="price-card" role="listitem">
+            <h3 style="margin:0 0 8px">Daily</h3>
+            <div style="color:var(--muted);font-size:13px;margin-bottom:8px">Best for full-day trips</div>
+            <div style="font-weight:700">From ₹3,499/day</div>
+            <div style="font-size:13px;color:var(--muted)">Includes 250 km/day</div>
+          </div>
+
+          <div class="price-card" role="listitem">
+            <h3 style="margin:0 0 8px">Weekly</h3>
+            <div style="color:var(--muted);font-size:13px;margin-bottom:8px">Long-term savings</div>
+            <div style="font-weight:700">From ₹19,999/week</div>
+            <div style="font-size:13px;color:var(--muted)">Flexible pickup/drop-off</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" aria-labelledby="contact-heading" style="margin-top:18px">
+        <h2 id="contact-heading">Contact & Support</h2>
+        <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:10px">
+          <div class="card" style="flex:1;min-width:260px">
+            <strong>Customer Support</strong>
+            <div style="margin-top:8px;color:var(--muted);font-size:13px">support@driveeasy.example · +91 90000 12345</div>
+            <div style="margin-top:10px;font-size:13px;color:var(--muted)">Roadside assistance available 24/7.</div>
+          </div>
+
+          <div class="card" style="flex:2;min-width:260px">
+            <strong>Send us a message</strong>
+            <form id="contactForm" style="margin-top:8px">
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <input type="text" id="contactName" placeholder="Your name" style="flex:1" required>
+                <input type="email" id="contactEmail" placeholder="Email" style="flex:1" required>
+              </div>
+              <textarea id="contactMsg" rows="4" placeholder="How can we help?" style="width:100%;margin-top:8px;padding:10px;border-radius:8px;border:1px solid #e6e9ef"></textarea>
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <button type="button" id="contactSend" class="btn">Send</button>
+                <button type="button" id="contactClear" style="background:#eef2f7;border:1px solid #e6e9ef;border-radius:8px">Clear</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="small">© <span id="year"></span> DriveEasy — Self-drive car rentals</div>
+      <div style="font-size:13px;color:var(--muted)">Made with ♥ · Terms · Privacy</div>
+    </footer>
+  </div>
+
+  <!-- Booking Preview Modal (simple) -->
+  <div id="modal" role="dialog" aria-hidden="true" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.45);padding:20px;">
+    <div style="max-width:680px;width:100%;background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow)">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">Booking preview</h3>
+        <button id="closeModal" aria-label="Close" style="background:none;border:none;font-size:18px;cursor:pointer">✕</button>
+      </div>
+      <div id="modalContent" style="margin-top:12px;color:var(--muted);font-size:14px"></div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button id="confirmBooking" class="btn" style="flex:1">Confirm Booking</button>
+        <button id="editBooking" style="flex:1;background:#eef2f7;border:1px solid #e6e9ef;border-radius:8px">Edit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS logic -->
+  <script>
+    // small utilities
+    const qs = (s) => document.querySelector(s);
+
+    // footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Booking form logic
+    const form = qs('#bookingForm');
+    const modal = qs('#modal');
+    const modalContent = qs('#modalContent');
+
+    function parseCarValue(val){
+      if(!val) return null;
+      const [name, price] = val.split('|');
+      return {name, price};
+    }
+
+    function diffHours(start, end){
+      const ms = end - start;
+      return Math.max(0, ms / (1000 * 60 * 60));
+    }
+
+    function formatDateLocal(d){
+      return new Date(d).toLocaleString();
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const carVal = qs('#carSelect').value;
+      const pickup = qs('#pickupDate').value;
+      const drop = qs('#dropDate').value;
+      const location = qs('#location').value.trim();
+      const insurance = qs('#insurance').checked;
+
+      // Basic validations
+      const errors = [];
+      if(!carVal) errors.push('Please choose a vehicle.');
+      if(!pickup) errors.push('Pickup date/time required.');
+      if(!drop) errors.push('Drop-off date/time required.');
+      if(pickup && drop && new Date(pickup) >= new Date(drop)) errors.push('Drop-off must be after pickup.');
+      if(!location) errors.push('Pickup location required.');
+
+      if(errors.length){
+        alert('Please fix the following:\\n- ' + errors.join('\\n- '));
+        return;
+      }
+
+      const car = parseCarValue(carVal);
+      const start = new Date(pickup);
+      const end = new Date(drop);
+      const hrs = Math.ceil(diffHours(start,end)); // bill by hour
+      // extract numeric price like ₹499/hr -> 499
+      const numeric = Number((car.price.match(/\\d+/) || [0])[0]) || 0;
+      const baseCost = numeric * hrs;
+      const insCost = insurance ? (150 * Math.ceil((end - start)/(1000*60*60*24))) : 0;
+      const total = baseCost + insCost;
+
+      modalContent.innerHTML = `
+        <div style="display:flex;justify-content:space-between;gap:12px">
+          <div>
+            <strong>${car.name}</strong>
+            <div style="color:var(--muted);font-size:13px">${car.price} · ${hrs} hour(s)</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:700">Total: ₹${total}</div>
+            <div style="font-size:12px;color:var(--muted)">Includes insurance: ${insurance ? 'Yes' : 'No'}</div>
+          </div>
+        </div>
+        <hr style="border:none;border-top:1px solid #eef2f7;margin:10px 0">
+        <div style="font-size:13px;color:var(--muted)">
+          <div><strong>Pickup:</strong> ${formatDateLocal(start)}</div>
+          <div><strong>Drop:</strong> ${formatDateLocal(end)}</div>
+          <div><strong>Location:</strong> ${location}</div>
+        </div>
+      `;
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden','false');
+    });
+
+    qs('#closeModal').addEventListener('click', () => {
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden','true');
+    });
+
+    qs('#editBooking').addEventListener('click', () => {
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden','true');
+    });
+
+    qs('#confirmBooking').addEventListener('click', () => {
+      // In production: POST booking to server and handle payment.
+      modalContent.innerHTML += '<div style="margin-top:10px;color:green;font-weight:700">Booking confirmed (demo). A confirmation email would be sent in production.</div>';
+      qs('#confirmBooking').disabled = true;
+      setTimeout(()=> {
+        modal.style.display='none';
+        modal.setAttribute('aria-hidden','true');
+        qs('#confirmBooking').disabled = false;
+        form.reset();
+      }, 1400);
+    });
+
+    qs('#clearBtn').addEventListener('click', () => form.reset());
+
+    // Contact form demo
+    qs('#contactSend').addEventListener('click', () => {
+      const name = qs('#contactName').value.trim();
+      const email = qs('#contactEmail').value.trim();
+      const msg = qs('#contactMsg').value.trim();
+      if(!name || !email || !msg){ alert('Please fill name, email and message.'); return; }
+      alert('Thanks ' + name + '! Message received (demo). We will reply to ' + email + '.');
+      qs('#contactForm').reset();
+    });
+    qs('#contactClear').addEventListener('click', () => qs('#contactForm').reset());
+
+    // Accessibility: close modal on ESC
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape' && modal.style.display === 'flex'){
+        modal.style.display='none';
+        modal.setAttribute('aria-hidden','true');
+      }
+    });
+
+    // Small progressive enhancement: prefill pickup with next full hour
+    (function prefillTimes(){
+      const now = new Date();
+      now.setMinutes(0,0,0);
+      now.setHours(now.getHours()+1);
+      const later = new Date(now.getTime()+1000*60*60*3); // +3 hours
+      const toInputValue = d => {
+        const pad = (n)=>String(n).padStart(2,'0');
+        return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':00';
+      };
+      if(qs('#pickupDate') && qs('#dropDate')){
+        qs('#pickupDate').value = toInputValue(now);
+        qs('#dropDate').value = toInputValue(later);
+      }
+    })();
+  </script>
+</body>
+</html>
